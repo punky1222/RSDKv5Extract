@@ -1,5 +1,5 @@
 
-name: Build RSDKv5 Extractor
+name: Build RSDKv5 Extractorss
 
 on:
   workflow_dispatch:
