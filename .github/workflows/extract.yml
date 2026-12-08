@@ -1,0 +1,26 @@
+
+name: Build RSDKv5 Extractor
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build extractor
+        run: msbuild RSDKv5Extract.sln /p:Configuration=Release
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: RSDKv5Extract-Build
+          path: |
+            **/bin/Release/
